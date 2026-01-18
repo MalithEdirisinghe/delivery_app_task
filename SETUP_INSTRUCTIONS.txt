@@ -1,0 +1,84 @@
+================================================================================
+              SIMPLE DELIVERY APP - SETUP INSTRUCTIONS
+================================================================================
+
+STEP 1: PREREQUISITES
+---------------------
+1. Install Flutter SDK (latest stable): https://flutter.dev/docs/get-started/install
+2. Install Android Studio (for Android SDK and emulator)
+3. Install VS Code with Flutter extension
+4. Obtain a Google Maps API Key from Google Cloud Console:
+   - Go to: https://console.cloud.google.com/
+   - Create a new project or select existing
+   - Enable "Maps SDK for Android" API
+   - Create credentials (API Key)
+   - Copy your API key
+
+STEP 2: ADD YOUR GOOGLE MAPS API KEY
+------------------------------------
+Open: android/app/src/main/AndroidManifest.xml
+
+Find this line:
+    android:value="YOUR_GOOGLE_MAPS_API_KEY_HERE"
+
+Replace YOUR_GOOGLE_MAPS_API_KEY_HERE with your actual API key.
+
+STEP 3: INSTALL DEPENDENCIES
+----------------------------
+Open terminal in project root and run:
+
+    flutter pub get
+
+STEP 4: VERIFY SETUP
+--------------------
+Run:
+    flutter doctor
+
+Ensure all checks pass (or at least Android toolchain is ready).
+
+STEP 5: RUN THE APP
+-------------------
+Option A - VS Code:
+    1. Open the project in VS Code
+    2. Press F5 or go to Run > Start Debugging
+    3. Select Android emulator or connected device
+
+Option B - Terminal:
+    flutter run
+
+STEP 6: GRANT PERMISSIONS
+-------------------------
+When the app starts:
+    1. It will request location permission
+    2. Tap "Allow" or "While using the app"
+    3. The map will center on your current location
+    4. A polyline will be drawn to the destination
+
+STEP 7: TEST API FETCH (Phase 2)
+--------------------------------
+- Tap the refresh icon in the AppBar
+- Since https://example.com/api/delivery is a placeholder, it will show an error
+- Tap "Retry" to try again
+- To test with real data, replace the API URL in main.dart with your actual endpoint
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+ISSUE: Map shows blank/gray
+SOLUTION: Check that your Google Maps API key is correctly added to AndroidManifest.xml
+          and that Maps SDK for Android is enabled in Google Cloud Console.
+
+ISSUE: Location not working
+SOLUTION:
+    - Ensure location services are enabled on device/emulator
+    - For emulator: Extended Controls > Location > Set a location
+    - Check that location permission was granted
+
+ISSUE: Build errors
+SOLUTION: Run these commands:
+    flutter clean
+    flutter pub get
+    flutter run
+
+================================================================================
